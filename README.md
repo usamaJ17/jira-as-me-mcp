@@ -6,6 +6,11 @@ When Claude uses the Atlassian connector, Jira records every change as "Claude w
 calls the Jira REST API with your personal token instead, so Jira shows the change as made by you, the same as
 if you'd clicked it yourself.
 
+> [!IMPORTANT]
+> **Don't use this alongside the Atlassian (Rovo) MCP connector.** If both are on, Claude can pick either one
+> for a Jira task, and anything done through the Atlassian connector still shows as "Claude with *your name*".
+> Turn the Atlassian connector off (or remove it) before using this server.
+
 ## Set it up
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/).
@@ -39,7 +44,9 @@ setup page that asks for:
 
 Click **Test and save**. The page checks the token with Jira before saving it.
 
-**3. Turn off the Atlassian connector** in Claude (Settings → Connectors) so Claude doesn't use it by mistake.
+**3. Turn off the Atlassian connector.** In Claude, open Settings → Connectors and disconnect Atlassian. In
+Claude Code, also check `claude mcp list` and remove any Atlassian server with `claude mcp remove <name>`.
+Otherwise Claude may still use it for some Jira tasks.
 
 ### Claude Desktop (chat app)
 
