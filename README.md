@@ -1,7 +1,7 @@
 # jira-as-me-mcp
 
-[![PyPI version](https://img.shields.io/pypi/v/jira-as-me-mcp.svg)](https://pypi.org/project/jira-as-me-mcp/)
-[![Python versions](https://img.shields.io/pypi/pyversions/jira-as-me-mcp.svg)](https://pypi.org/project/jira-as-me-mcp/)
+[![PyPI version](https://img.shields.io/pypi/v/jira-as-me-mcp)](https://pypi.org/project/jira-as-me-mcp/)
+[![Python versions](https://img.shields.io/pypi/pyversions/jira-as-me-mcp)](https://pypi.org/project/jira-as-me-mcp/)
 [![CI](https://github.com/usamaJ17/jira-as-me-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/usamaJ17/jira-as-me-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
