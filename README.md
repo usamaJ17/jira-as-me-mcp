@@ -1,5 +1,9 @@
 # jira-as-me-mcp
 
+[![PyPI version](https://img.shields.io/pypi/v/jira-as-me-mcp.svg)](https://pypi.org/project/jira-as-me-mcp/)
+[![Python versions](https://img.shields.io/pypi/pyversions/jira-as-me-mcp.svg)](https://pypi.org/project/jira-as-me-mcp/)
+[![CI](https://github.com/usamaJ17/jira-as-me-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/usamaJ17/jira-as-me-mcp/actions/workflows/ci.yml)
+
 A Jira Cloud MCP server for Claude that works **as you**, with your own Atlassian API token.
 
 When Claude uses the Atlassian connector, Jira records every change as "Claude with *your name*". This server
@@ -18,19 +22,19 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/).
 **1. Add it to Claude Code** (once per computer):
 
 ```bash
-claude mcp add jira --scope user -- uvx --from git+https://github.com/usamaJ17/jira-as-me-mcp jira-as-me-mcp
+claude mcp add jira --scope user -- uvx jira-as-me-mcp
 ```
 
-If you have a local copy of this folder instead of a repo URL:
+To run the latest unreleased code from `main` instead:
 
 ```bash
-claude mcp add jira --scope user -- uv run --directory /path/to/jira-as-me-mcp jira-as-me-mcp
+claude mcp add jira --scope user -- uvx --from git+https://github.com/usamaJ17/jira-as-me-mcp jira-as-me-mcp
 ```
 
 **2. Connect your Jira account.** Run:
 
 ```bash
-uvx --from git+https://github.com/usamaJ17/jira-as-me-mcp jira-as-me-mcp setup
+uvx jira-as-me-mcp setup
 ```
 
 or just ask Claude to do something in Jira; the first time, it opens the same page. Your browser shows a small
@@ -57,7 +61,7 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
   "mcpServers": {
     "jira": {
       "command": "/Users/YOU/.local/bin/uvx",
-      "args": ["--from", "git+https://github.com/usamaJ17/jira-as-me-mcp", "jira-as-me-mcp"]
+      "args": ["jira-as-me-mcp"]
     }
   }
 }
@@ -89,10 +93,13 @@ Descriptions and comments use Jira wiki markup, which Claude is told about.
 ## Commands
 
 ```bash
-jira-as-me-mcp setup    # connect Jira or replace your token
-jira-as-me-mcp status   # show the connected account and test it
-jira-as-me-mcp logout   # remove your saved token from this computer
+uvx jira-as-me-mcp setup    # connect Jira or replace your token
+uvx jira-as-me-mcp status   # show the connected account and test it
+uvx jira-as-me-mcp logout   # remove your saved token from this computer
 ```
+
+`uvx` caches the package. To pick up a new release, run `uvx jira-as-me-mcp@latest --version` once, or
+`uv cache clean jira-as-me-mcp`.
 
 ## Security
 
@@ -117,6 +124,17 @@ the environment. These take priority over saved credentials.
 ```bash
 uv sync
 uv run pytest
+uv run ruff check . && uv run ruff format --check .
+```
+
+### Releasing
+
+The version comes from the git tag. Pushing a `v*` tag runs CI and, if it passes, publishes to PyPI through
+trusted publishing (no API token stored anywhere):
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 ## License

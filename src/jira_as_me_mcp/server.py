@@ -251,7 +251,9 @@ async def search_issues(
 
 
 @mcp.tool(annotations=READ)
-async def get_issue(issue_key: str, include_comments: bool = False, include_custom_fields: bool = False) -> dict[str, Any]:
+async def get_issue(
+    issue_key: str, include_comments: bool = False, include_custom_fields: bool = False
+) -> dict[str, Any]:
     """Read one issue: summary, status, type, priority, people, dates, labels, parent, sub-tasks, links, time
     tracking and description (Jira wiki markup). Set include_comments to add its comments, and
     include_custom_fields to add every non-empty custom field (Start date, Sprint, ...) with its field id."""

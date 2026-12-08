@@ -56,7 +56,9 @@ def test_normalize_site(raw, expected):
     assert config.normalize_site(raw) == expected
 
 
-@pytest.mark.parametrize("raw", ["", "http://acme.atlassian.net", "https://user:pw@acme.atlassian.net", "https://localhost"])
+@pytest.mark.parametrize(
+    "raw", ["", "http://acme.atlassian.net", "https://user:pw@acme.atlassian.net", "https://localhost"]
+)
 def test_normalize_site_rejects(raw):
     with pytest.raises(ValueError):
         config.normalize_site(raw)
@@ -93,7 +95,9 @@ def test_post_rejects_cross_site_and_bad_key():
 def test_post_validation_never_echoes_token():
     setup = setup_page.SetupServer().start()
     try:
-        status, _, body = post(setup, {"k": setup.key, "site": "http://acme.atlassian.net", "email": "a@b.co", "token": "SECRET123"})
+        status, _, body = post(
+            setup, {"k": setup.key, "site": "http://acme.atlassian.net", "email": "a@b.co", "token": "SECRET123"}
+        )
         assert status == 400 and "https://" in body and "SECRET123" not in body
         status, _, body = post(setup, {"k": setup.key, "site": "acme", "email": "not-an-email", "token": "SECRET123"})
         assert status == 400 and "SECRET123" not in body
@@ -107,7 +111,12 @@ def test_successful_setup_saves_privately_and_closes():
     assert status == 200 and "Connected as" in body and "SECRET123" not in body
     assert setup.wait() is True
     creds = config.load()
-    assert (creds.site, creds.email, creds.token, creds.source) == ("https://acme.atlassian.net", "a@b.co", "SECRET123", "file")
+    assert (creds.site, creds.email, creds.token, creds.source) == (
+        "https://acme.atlassian.net",
+        "a@b.co",
+        "SECRET123",
+        "file",
+    )
     assert "SECRET123" not in repr(creds)
     path = config.config_dir() / "config.json"
     assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
@@ -138,8 +147,21 @@ def test_tools_listed_and_unconfigured_message():
             return tools, result
 
     tools, result = asyncio.run(run())
-    assert {"setup", "whoami", "search_issues", "get_issue", "create_issue", "update_issue", "transition_issue",
-            "add_comment", "log_work", "assign_issue", "link_issues", "add_attachment", "api_request"} <= tools
+    assert {
+        "setup",
+        "whoami",
+        "search_issues",
+        "get_issue",
+        "create_issue",
+        "update_issue",
+        "transition_issue",
+        "add_comment",
+        "log_work",
+        "assign_issue",
+        "link_issues",
+        "add_attachment",
+        "api_request",
+    } <= tools
     assert result.is_error and "isn't connected" in result.content[0].text
 
 

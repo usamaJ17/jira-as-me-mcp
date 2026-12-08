@@ -1,6 +1,6 @@
 [project]
 name = "jira-as-me-mcp"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Jira Cloud MCP server that acts as you, using your own Atlassian API token"
 readme = "README.md"
 license = "MIT"
@@ -13,6 +13,11 @@ classifiers = [
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Bug Tracking",
 ]
 requires-python = ">=3.10"
@@ -26,13 +31,29 @@ Issues = "https://github.com/usamaJ17/jira-as-me-mcp/issues"
 jira-as-me-mcp = "jira_as_me_mcp.server:main"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
+
+# The version comes from the git tag (v0.2.0 -> 0.2.0); see "Releasing" in the README.
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/jira_as_me_mcp/_version.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/jira_as_me_mcp"]
 
 [dependency-groups]
 dev = [
-    "pytest>=9.2.0",
+    "pytest>=8",
+    "ruff>=0.11",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]  # the formatter handles line length; long lines left are HTML/CSS and prose strings
