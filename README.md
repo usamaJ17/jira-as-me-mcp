@@ -3,6 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/jira-as-me-mcp.svg)](https://pypi.org/project/jira-as-me-mcp/)
 [![Python versions](https://img.shields.io/pypi/pyversions/jira-as-me-mcp.svg)](https://pypi.org/project/jira-as-me-mcp/)
 [![CI](https://github.com/usamaJ17/jira-as-me-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/usamaJ17/jira-as-me-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A Jira Cloud MCP server for Claude that works **as you**, with your own Atlassian API token.
 
@@ -10,8 +11,7 @@ When Claude uses the Atlassian connector, Jira records every change as "Claude w
 calls the Jira REST API with your personal token instead, so Jira shows the change as made by you, the same as
 if you'd clicked it yourself.
 
-> [!IMPORTANT]
-> **Don't use this alongside the Atlassian (Rovo) MCP connector.** If both are on, Claude can pick either one
+> ⚠️ **Important: don't use this alongside the Atlassian (Rovo) MCP connector.** If both are on, Claude can pick either one
 > for a Jira task, and anything done through the Atlassian connector still shows as "Claude with *your name*".
 > Turn the Atlassian connector off (or remove it) before using this server.
 
